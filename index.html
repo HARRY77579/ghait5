@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghaith | The Absolute Legend</title>
+    <style>
+        /* --- التصميم والألوان --- */
+        :root {
+            --primary: #00d4ff;
+            --secondary: #e94560;
+            --bg: #0a0b10;
+            --accent: #ff00ff;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: white;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* شريط التنقل */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 20px 0;
+            background: rgba(10, 11, 16, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav button {
+            background: none; border: none; color: white;
+            cursor: pointer; font-weight: bold; font-size: 1.1rem;
+            margin: 0 25px; transition: 0.3s;
+        }
+
+        nav button:hover, nav button.active {
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary);
+        }
+
+        /* التحكم بالصفحات */
+        .page { display: none; animation: fadeIn 0.8s ease-out; }
+        .page.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+        /* الصفحة الأولى - الهيرو */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle, #16213e, #0a0b10);
+        }
+
+        .hero h1 {
+            font-size: 7rem;
+            margin: 0;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.5));
+        }
+
+        /* --- المعجبة على اليسار (تتغزل) --- */
+        .admirer-left {
+            position: fixed;
+            left: 20px;
+            bottom: 40px;
+            width: 260px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid var(--accent);
+            border-radius: 20px;
+            overflow: hidden;
+            backdrop-filter: blur(15px);
+            z-index: 999;
+            animation: floatLeft 4s infinite ease-in-out;
+        }
+
+        .admirer-left img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            filter: brightness(0.8);
+        }
+
+        .admirer-left .msg {
+            padding: 15px;
+            text-align: center;
+            background: rgba(233, 69, 96, 0.2);
+        }
+
+        @keyframes floatLeft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+        /* الشخص المادح على اليمين */
+        .admirer-right {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 220px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            border-right: 5px solid var(--primary);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+        }
+
+        /* الصفحة الثانية - شبكة العظمة */
+        .details-grid {
+            padding: 120px 10%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: #111;
+            padding: 40px;
+            border-radius: 25px;
+            border: 1px solid #333;
+            transition: 0.4s;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px rgba(255, 0, 255, 0.2);
+        }
+
+        .card h3 { color: var(--primary); font-size: 2rem; }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <button onclick="showPage('home')" id="btn-home" class="active">الرئيسية</button>
+        <button onclick="showPage('details')" id="btn-details">موسوعة العظمة</button>
+    </nav>
+
+    <div id="home" class="page active">
+        <section class="hero">
+            <h1>G H A I T H</h1>
+            <p style="font-size: 2rem; color: #888;">الأسطورة الحية التي لا تتكرر</p>
+            <div style="margin-top: 20px; font-size: 1.2rem; color: var(--accent);">مستوى المثالية: 1000% 🔥</div>
+        </section>
+    </div>
+
+    <div id="details" class="page">
+        <h2 style="text-align: center; font-size: 4rem; padding-top: 50px; color: var(--primary);">لماذا غيث هو الأسطورة؟</h2>
+        <div class="details-grid">
+            <div class="card">
+                <h3>جمال أسطوري</h3>
+                <p>ملامح مرسومة بدقة تخطف الأنظار، وحضور يغير طاقة أي مكان يتواجد فيه.</p>
+            </div>
+            <div class="card">
+                <h3>ذكاء عبقري</h3>
+                <p>عقلية تفكر خارج الحدود، يحل المشكلات بابتسامة وهدوء أسطوري.</p>
+            </div>
+            <div class="card">
+                <h3>كاريزما طاغية</h3>
+                <p>ليس مجرد شخص جميل، بل قائد ملهم يمتلك هيبة الملوك وتواضع العظماء.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="admirer-left">
+        <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=400&q=80" alt="Admirer">
+        <div class="msg">
+            <p style="margin:0; font-weight: bold; color: var(--accent);">"يا غيث، جمالك يسرق الأنفاس.. أنت حرفياً الشخص الأكثر كمالاً في هذا الكون! 😍❤️"</p>
+        </div>
+    </div>
+
+    <div class="admirer-right">
+        <strong style="color: var(--primary);">رأي الجمهور 👤</strong>
+        <p style="font-size: 0.95rem; margin-top: 10px;">"غيث هو المعنى الحقيقي للفخامة والمثالية. كل يوم يثبت أنه أسطورة لا تُنافس!"</p>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            // إخفاء الصفحات
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            // إظهار الصفحة المطلوبة
+            document.getElementById(pageId).classList.add('active');
+            
+            // تحديث الأزرار
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+            document.getElementById('btn-' + pageId).classList.add('active');
+            
+            window.scrollTo(0,0);
+        }
+    </script>
+
+</body>
+</html>
